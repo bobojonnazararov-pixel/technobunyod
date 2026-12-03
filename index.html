@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Технобунёд — блоги технология</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10141b;
+    --surface: #171c25;
+    --line: #2a323f;
+    --text: #e7ecf2;
+    --text-dim: #9aa6b4;
+    --accent: #5fe3c9;
+    --accent-2: #f2a65a;
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 10;
+  }
+  h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
+
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: rgba(16,20,27,0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--text-dim); text-decoration: none; margin-inline-start: 18px; font-size: 0.92rem; }
+  nav a:hover, nav a:focus-visible { color: var(--text); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .hero { padding: 28px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .hero svg { display: block; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; font-weight: 700; }
+  .hero p { color: var(--text-dim); font-size: 1.05rem; max-width: 60ch; margin: 0; }
+
+  .post {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .post:last-child { border-bottom: none; }
+  .post .meta { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 8px; }
+  .post .meta .tag { color: var(--accent); }
+  .post h2 { font-size: 1.35rem; margin: 0 0 8px; font-weight: 500; }
+  .post h2 a { color: var(--text); text-decoration: none; }
+  .post h2 a:hover, .post h2 a:focus-visible { color: var(--accent); }
+  .post p { color: var(--text-dim); margin: 0; font-size: 0.98rem; }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --line: #e1e5ea;
+      --text: #171c25;
+      --text-dim: #5a6472;
+      --accent: #0f9d85;
+      --accent-2: #c9791f;
+    }
+    :root:not([data-theme="dark"]) { color-scheme: light; }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Техно<span>бунёд</span></a>
+  <nav>
+    <a href="#top">Асосӣ</a>
+    <a href="#about">Дар бораи мо</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg width="140" height="36" viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="6" cy="18" r="4" fill="var(--accent)"/>
+      <line x1="10" y1="18" x2="40" y2="18" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="44" cy="18" r="4" fill="var(--accent-2)"/>
+      <line x1="48" y1="18" x2="78" y2="18" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="82" cy="18" r="4" fill="var(--accent)"/>
+      <line x1="86" y1="18" x2="116" y2="18" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="120" cy="18" r="4" fill="var(--accent-2)"/>
+      <line x1="124" y1="18" x2="134" y2="18" stroke="var(--line)" stroke-width="2"/>
+    </svg>
+    <h1>Технология бо забони сода.</h1>
+    <p>Таҳлил, шарҳ ва хабарҳо дар бораи сунъии зеҳн, нармафзор ва дунёи рақамӣ — махсус барои хонандаи тоҷикзабон.</p>
+  </section>
+
+  <article class="post">
+    <div class="meta"><span class="tag">Сунъии зеҳн</span> · 2 декабри 2026</div>
+    <h2><a href="#">Сунъии зеҳн чӣ гуна кори рӯзмарраро тағйир медиҳад</a></h2>
+    <p>Аз ёрдамчиёни навиштан то таҳлили маълумот — абзорҳои AI акнун дар ҷои кор як узви муқаррарӣ шудаанд. Мо бартарӣ ва хатарҳои онро баррасӣ мекунем.</p>
+  </article>
+
+  <article class="post">
+    <div class="meta"><span class="tag">Амнияти киберӣ</span> · 29 ноябри 2026</div>
+    <h2><a href="#">Панҷ қоидаи оддӣ барои ҳифзи ҳисоби шумо</a></h2>
+    <p>Пароли қавӣ, тасдиқи дуқадама ва огоҳӣ аз фишинг — бо ин қадамҳои сода шумо метавонед аксари ҳамлаҳои маъмулро пешгирӣ кунед.</p>
+  </article>
+
+  <article class="post">
+    <div class="meta"><span class="tag">Нармафзор</span> · 24 ноябри 2026</div>
+    <h2><a href="#">Чаро барномасозӣ омӯхтан дигар он қадар душвор нест</a></h2>
+    <p>Абзорҳои нав ба навомӯзон имкон медиҳанд, ки бидуни донистани синтаксиси мураккаб, лоиҳаҳои воқеӣ созанд. Оё ин оянда аст?</p>
+  </article>
+
+  <article class="post">
+    <div class="meta"><span class="tag">Сахтафзор</span> · 18 ноябри 2026</div>
+    <h2><a href="#">Чипҳои квантӣ: ҳақиқат ё танҳо реклама?</a></h2>
+    <p>Ширкатҳои бузург аз "ҳисоббарории квантӣ" сухан мегӯянд, аммо воқеан имрӯз ин технология дар куҷост?</p>
+  </article>
+
+  <section id="about" class="post">
+    <h2 style="margin-top:0">Дар бораи Технобунёд</h2>
+    <p>Технобунёд блогест, ки мавзӯъҳои технологиро бо забони тоҷикӣ, сода ва фаҳмо шарҳ медиҳад — барои ҳар касе, ки мехоҳад бо дунёи рақамӣ дар қадам бошад.</p>
+    <p style="margin-top:14px">Муаллиф: Исматов Мухамадали</p>
+    <p>Барои реклама: <a href="tel:+992870880110" style="color: var(--accent); text-decoration: none;">+992 87 088 01 10</a></p>
+  </section>
+</main>
+
+<footer>
+  © 2026 Технобунёд · Исматов Мухамадали · Реклама: +992 87 088 01 10
+</footer>
+
+</body>
+</html>
